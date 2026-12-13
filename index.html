@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Img Warp</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+    body.has-image { cursor: none; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+
+    #hint {
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: #888; font: 15px/1.4 system-ui, sans-serif; letter-spacing: 0.02em;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    body.has-image #hint { opacity: 0; }
+
+    /* bordo mentre si trascina un file sopra la pagina */
+    body::after {
+      content: ''; position: fixed; inset: 12px;
+      border: 2px dashed rgba(255, 255, 255, 0.6); border-radius: 8px;
+      pointer-events: none; opacity: 0; transition: opacity 0.15s;
+    }
+    body.dragging::after { opacity: 1; }
+    body.dragging #hint { opacity: 1; color: #fff; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="hint">Trascina qui un'immagine</div>
+  <script src="sketch.js"></script>
+</body>
+</html>
