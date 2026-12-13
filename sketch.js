@@ -166,6 +166,12 @@ function frame(now) {
   const sw = W / STRIPS;
   const sh = H / STRIPS;
 
+  // pulisce i due livelli a ogni frame: nessun residuo dei frame precedenti
+  bufCtx.fillStyle = BG_COLOR;
+  bufCtx.fillRect(0, 0, W, H);
+  ctx.fillStyle = BG_COLOR;
+  ctx.fillRect(0, 0, W, H);
+
   // 1. asse X: strisce verticali dall'immagine al buffer
   for (let i = 0; i < STRIPS; i++) {
     const dx = edgesX[i];
