@@ -8,6 +8,7 @@ const BLUR       = 0.12;       // raggio di sfumatura (frazione delle strisce)
 const EASE       = 0.6;        // lag del cursore (per frame a 60fps)
 const MAX_DPR    = 2;
 const OVERLAP    = 1.5;        // sovrapposizione strisce (evita le fessure)
+const BG_COLOR   = '#000';     // colore dietro le zone trasparenti dei PNG
 
 // =====================================================================
 // PROFILO DI DEFORMAZIONE (precalcolato una sola volta)
@@ -117,6 +118,10 @@ function prepareSource() {
   if (!image || !W || !H) return;
   srcCanvas.width = W;
   srcCanvas.height = H;
+  // sfondo pieno: le zone trasparenti dei PNG diventano nere invece di
+  // lasciar vedere i frame precedenti (che creavano scie e ripetizioni)
+  srcCtx.fillStyle = BG_COLOR;
+  srcCtx.fillRect(0, 0, W, H);
   setSmoothing(srcCtx);
   srcCtx.drawImage(image, 0, 0, W, H);
 }
